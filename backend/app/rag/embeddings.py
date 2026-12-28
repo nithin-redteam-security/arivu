@@ -51,7 +51,7 @@ def embed_text(text: str) -> list[float]:
         try:
             url = (
                 "https://generativelanguage.googleapis.com/v1beta/"
-                f"models/text-embedding-004:embedContent?key={settings.gemini_api_key}"
+                f"models/gemini-embedding-001:embedContent?key={settings.gemini_api_key}"
             )
             payload = {"content": {"parts": [{"text": text}]}}
             with httpx.Client(timeout=15.0) as client:

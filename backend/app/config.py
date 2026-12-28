@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     secret_key: str = "arivu-dev-secret-change-in-production"
     database_url: str = "sqlite:///./arivu.db"
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
-    seed_demo_data: bool = True
+    seed_demo_data: bool = False
 
     # JWT
     jwt_algorithm: str = "HS256"
@@ -22,7 +22,7 @@ class Settings(BaseSettings):
 
     # Optional AI providers
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.0-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     openai_api_key: str = ""
     openai_model: str = "gpt-4o-mini"
     anthropic_api_key: str = ""

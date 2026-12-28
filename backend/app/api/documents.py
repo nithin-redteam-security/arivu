@@ -110,6 +110,8 @@ async def upload_document(
         raise HTTPException(status_code=400, detail="Invalid visibility")
 
     raw = await file.read()
+    if len(raw) > 5 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="File too large (max 5 MB)")
     try:
         content = raw.decode("utf-8")
     except UnicodeDecodeError as exc:

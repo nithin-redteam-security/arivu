@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Brain, ShieldCheck } from "lucide-react";
+import { Brain } from "lucide-react";
 import { api, setStoredToken } from "../api";
 import type { User } from "../types";
 
@@ -33,19 +33,6 @@ export const AuthPage: React.FC<Props> = ({ onAuth }) => {
     }
   };
 
-  const quickLogin = async (demoEmail: string) => {
-    setError("");
-    setLoading(true);
-    try {
-      const res = await api.login({ email: demoEmail, password: "demo1234" });
-      setStoredToken(res.access_token);
-      onAuth(res.user);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Demo login failed");
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="auth-shell">
@@ -115,29 +102,6 @@ export const AuthPage: React.FC<Props> = ({ onAuth }) => {
           </button>
         </div>
 
-        <div style={{ marginTop: 20, borderTop: "1px solid var(--border)", paddingTop: 16 }}>
-          <div className="row muted" style={{ fontSize: "0.78rem" }}>
-            <ShieldCheck size={14} /> Try demo accounts to verify ACL isolation:
-          </div>
-          <div className="demo-pills">
-            <button
-              type="button"
-              className="btn btn-secondary"
-              disabled={loading}
-              onClick={() => quickLogin("priya@arivu.dev")}
-            >
-              Priya (Owner)
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              disabled={loading}
-              onClick={() => quickLogin("karthik@arivu.dev")}
-            >
-              Karthik (Member)
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

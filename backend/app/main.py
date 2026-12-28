@@ -1,6 +1,10 @@
 from contextlib import asynccontextmanager
+import os
+from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api import auth, documents, notes, search, workspaces
 from app.config import get_settings
@@ -47,3 +51,16 @@ app.include_router(notes.router)
 @app.get("/api/health", tags=["health"])
 def health():
     return {"status": "ok", "service": settings.app_name, "version": "0.1.0"}
+
+
+# Serve the built frontend from the same service in production (single deploy).
+_FRONTEND_DIST = Path(os.environ.get("FRONTEND_DIST", Path(__file__).resolve().parents[2] / "frontend_dist"))
+if _FRONTEND_DIST.is_dir():
+    app.mount("/assets", StaticFiles(directory=_FRONTEND_DIST / "assets"), name="assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def spa_fallback(full_path: str):
+        candidate = _FRONTEND_DIST / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(_FRONTEND_DIST / "index.html")
