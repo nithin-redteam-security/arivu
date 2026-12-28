@@ -2,6 +2,11 @@
 
 **Permission-aware shared AI memory for teams.**
 
+**Live:** https://arivu-lm2q.onrender.com
+**Source:** https://github.com/nithin-redteam-security/arivu
+
+> The live app has no demo accounts — register your own account. Demo seeding is only for local runs with `SEED_DEMO_DATA=true`.
+
 Arivu gives your team and AI assistants (via MCP) one governed workspace for notes, documents, decisions, and durable facts. Every search result, knowledge-graph excerpt, and AI-generated answer is **strictly filtered by the caller's permissions before retrieval and before any LLM sees the context**.
 
 > **Core methodology:** `Collect -> Chunk & Index -> Permission Filter -> Retrieve -> Grounded Answer with Citations -> Save Back -> Connect via MCP`
@@ -60,7 +65,7 @@ uvicorn app.main:app --reload --port 8000
 ```
 
 The API starts at `http://localhost:8000` (interactive docs at `http://localhost:8000/docs`).
-On first boot, Arivu seeds a demo workspace (`Acme Security`) with two accounts so you can immediately verify permission isolation:
+With `SEED_DEMO_DATA=true`, Arivu seeds a demo workspace (`Acme Security`) with two accounts so you can immediately verify permission isolation:
 
 | User | Email | Password | Role | Access |
 |---|---|---|---|---|
