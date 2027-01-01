@@ -5,7 +5,7 @@
 **Live:** https://arivu-lm2q.onrender.com
 **Source:** https://github.com/nithin-redteam-security/arivu
 
-[![M8ven Score](https://m8ven.ai/badge/mcp/nithin-redteam-security/arivu)](https://m8ven.ai/mcp/nithin-redteam-security/arivu?s=readme)
+[![M8ven Score](https://m8ven.ai/badge/mcp/nithin-redteam-security-arivu-8y9wce?v=d26119ce9c524734fa01ba4a4bd56937)](https://m8ven.ai/mcp/nithin-redteam-security-arivu-8y9wce?s=readme)
 
 > The live app has no demo accounts — register your own account. Demo seeding is only for local runs with `SEED_DEMO_DATA=true`.
 
