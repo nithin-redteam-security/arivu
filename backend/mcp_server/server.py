@@ -14,6 +14,7 @@ import os
 import sys
 import httpx
 from mcp.server.fastmcp import FastMCP
+from mcp.types import ToolAnnotations
 
 API_URL = os.environ.get("ARIVU_API_URL", "http://localhost:8000").rstrip("/")
 TOKEN = os.environ.get("ARIVU_TOKEN", "").strip()
@@ -39,7 +40,7 @@ def _get_workspace_id(workspace_id: int | None) -> int:
         return int(items[0]["id"])
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def arivu_search(query: str, mode: str = "hybrid", top_k: int = 5, workspace_id: int | None = None) -> dict:
     """Search your Arivu workspace by keyword, semantic meaning, or hybrid mode."""
     ws_id = _get_workspace_id(workspace_id)
@@ -53,7 +54,7 @@ def arivu_search(query: str, mode: str = "hybrid", top_k: int = 5, workspace_id:
         return r.json()
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def arivu_read_document(document_id: int, workspace_id: int | None = None) -> dict:
     """Read a full document by ID if your permissions allow access."""
     ws_id = _get_workspace_id(workspace_id)
@@ -66,7 +67,7 @@ def arivu_read_document(document_id: int, workspace_id: int | None = None) -> di
         return r.json()
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def arivu_ask(question: str, top_k: int = 5, workspace_id: int | None = None) -> dict:
     """Ask your Arivu workspace a question and get a grounded answer with document citations."""
     ws_id = _get_workspace_id(workspace_id)
@@ -80,7 +81,7 @@ def arivu_ask(question: str, top_k: int = 5, workspace_id: int | None = None) ->
         return r.json()
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def arivu_graph_search(query: str = "", workspace_id: int | None = None) -> dict:
     """Search the permission-filtered knowledge graph for entities and relations."""
     ws_id = _get_workspace_id(workspace_id)
@@ -94,7 +95,7 @@ def arivu_graph_search(query: str = "", workspace_id: int | None = None) -> dict
         return r.json()
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False))
 def arivu_list_notes(workspace_id: int | None = None) -> list:
     """List your saved private durable facts / topic notes in the workspace."""
     ws_id = _get_workspace_id(workspace_id)
@@ -104,7 +105,7 @@ def arivu_list_notes(workspace_id: int | None = None) -> list:
         return r.json()
 
 
-@mcp.tool()
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
 def arivu_save_note(
     topic: str,
     fact: str,

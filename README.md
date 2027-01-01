@@ -5,6 +5,8 @@
 **Live:** https://arivu-lm2q.onrender.com
 **Source:** https://github.com/nithin-redteam-security/arivu
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/nithin-redteam-security/arivu)](https://m8ven.ai/mcp/nithin-redteam-security/arivu?s=readme)
+
 > The live app has no demo accounts — register your own account. Demo seeding is only for local runs with `SEED_DEMO_DATA=true`.
 
 Arivu gives your team and AI assistants (via MCP) one governed workspace for notes, documents, decisions, and durable facts. Every search result, knowledge-graph excerpt, and AI-generated answer is **strictly filtered by the caller's permissions before retrieval and before any LLM sees the context**.
